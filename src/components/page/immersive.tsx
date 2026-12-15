@@ -131,9 +131,7 @@ export function FactsCard({ fields }: { fields: Fact[] }) {
   );
 }
 
-/** A photo held still behind everything inside, so white panels scroll over
- *  it. The clip matters: the sticky layer's negative margin lets it overhang
- *  the end of the stage by a full screen, which would cover the footer. */
+// The clip stops the sticky layer's negative-margin overhang covering the footer.
 export function Stage({
   image,
   focus = "center",

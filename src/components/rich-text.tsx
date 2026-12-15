@@ -12,8 +12,6 @@ import {
 } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
-/** The default text converter carries no classes, so `strong` and `em` have to
- *  be styled from the container. */
 const emphasis = "[&_strong]:font-semibold [&_strong]:text-ink [&_em]:text-ink";
 
 const articleConverters: JSXConvertersFunction = ({ defaultConverters }) => ({

@@ -4,9 +4,6 @@ import { site } from "@/lib/site";
 
 const LOCKUP = { w: 660, h: 270 };
 
-/** Replaces the Payload wordmark on the login and create-first-user screens.
- *  Both lockups ship and CSS picks one, so the mark stays legible whichever
- *  theme the panel is set to. */
 export function EmporiumLogo() {
   return (
     <div className="emporium-logo">

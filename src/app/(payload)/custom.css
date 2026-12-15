@@ -30,9 +30,6 @@
   --font-body:
     var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     sans-serif;
-  /* Payload sets the rich text editing surface in Georgia. The site renders
-     every post in Poppins, so the serif made the editor a poor preview of the
-     published page. */
   --font-serif: var(--font-body);
 
   --style-radius-s: 6px;
@@ -43,12 +40,9 @@
 
   --nav-width: 262px;
 
-  /* Tint used for every selected surface: nav pill, active tab, row hover. */
   --em-accent-soft: color-mix(in srgb, var(--em-sky) 12%, transparent);
   --em-accent-text: var(--em-royal);
 
-  /* Payload's `success` ramp is blue, which would read as another accent next
-     to the nav, so the published badge carries its own green. */
   --em-green: #1f9254;
   --em-status-live-bg: color-mix(in srgb, var(--em-green) 14%, transparent);
   --em-status-live-fg: #16723f;
@@ -70,8 +64,6 @@
   --em-icon-users: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22%2F%3E%3C%2Fsvg%3E");
 }
 
-/* Royal sits too close to the navy background once the panel goes dark, so the
-   accent lightens and the tint behind it has to carry further. */
 html[data-theme="dark"] {
   --em-accent-soft: color-mix(in srgb, var(--em-sky) 24%, transparent);
   --em-accent-text: #c3cdf5;
@@ -81,10 +73,6 @@ html[data-theme="dark"] {
   --em-status-closed-fg: #f3a597;
 }
 
-/* ---------------------------------------------------------------- buttons */
-
-/* Payload's primary button is a neutral elevation by default; the site's
-   filled CTA is royal blue. */
 .btn--style-primary {
   --bg-color: var(--em-royal);
   --hover-bg: var(--em-sky);
@@ -105,10 +93,6 @@ html[data-theme="dark"] .btn--style-primary {
     color 0.12s ease;
 }
 
-/* ------------------------------------------------------------ app header */
-
-/* The header carried no edge of its own and only painted a background once
-   the page scrolled, so at rest it ran into the list below it. */
 .app-header {
   position: sticky;
   top: 0;
@@ -146,8 +130,6 @@ html[data-theme="dark"] .btn--style-primary {
   opacity: 0.72;
 }
 
-/* The lockup's fin and tagline push the wordmark below the image's centre, so
-   without the lift the crumbs line up with the gap under the wordmark. */
 .emporium-icon {
   height: 34px;
   width: auto;
@@ -159,8 +141,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   display: none;
 }
 
-/* The crumb separators sat at full text weight, competing with the page name
-   they divide. */
 .step-nav > span:not([class]) {
   color: var(--theme-elevation-300);
 }
@@ -169,8 +149,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   font-weight: 600;
 }
 
-/* Payload sets every crumb at 600, so the page you are on looked the same as
-   the ones you can click back to. */
 .step-nav a {
   font-weight: 500;
   color: var(--theme-elevation-600);
@@ -180,8 +158,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   color: var(--em-accent-text);
 }
 
-/* The avatar had no edge of its own, so it read as a floating cut-out
-   wherever the gravatar's own background met the header. */
 .app-header__account > * {
   border-radius: 50%;
   box-shadow: 0 0 0 1px var(--theme-elevation-150);
@@ -192,8 +168,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   box-shadow: 0 0 0 2px var(--em-sky);
 }
 
-/* ---------------------------------------------------------------- sidebar */
-
 .nav {
   background: var(--theme-elevation-50);
   border-right: 1px solid var(--theme-elevation-100);
@@ -202,14 +176,11 @@ html[data-theme="dark"] .emporium-icon--on-light {
 .nav__scroll {
   --nav-padding-inline-start: 14px;
   --nav-padding-inline-end: 14px;
-  /* Payload starts the column flush against the header. The extra step lets
-     the first entry breathe under the hairline. */
   --nav-padding-block-start: calc(var(--app-header-height) + 14px);
   --nav-padding-block-end: 16px;
   gap: 4px;
 }
 
-/* Sits above the collection groups, rendered by `beforeNavLinks`. */
 .em-nav-dashboard {
   width: 100%;
   margin-bottom: 18px;
@@ -220,7 +191,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   -webkit-mask-image: var(--em-icon-dashboard);
 }
 
-/* Group headings read as section labels rather than as clickable items. */
 .nav-group {
   margin-bottom: 18px;
 }
@@ -251,9 +221,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   gap: 2px;
 }
 
-/* Each entry becomes a full-width pill. The underline Payload uses for hover
-   and the 2px bar it uses for the active state are both replaced by the
-   pill's own background, which is easier to scan down a column. */
 .nav__link,
 .nav a.nav__link {
   gap: 10px;
@@ -293,8 +260,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   white-space: nowrap;
 }
 
-/* Icons sit in front of the label as masked squares so they take the link's
-   own colour in every state and in both themes. */
 .nav__link::before {
   content: "";
   flex-shrink: 0;
@@ -341,8 +306,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   -webkit-mask-image: var(--em-icon-users);
 }
 
-/* Account and log out, at the foot of the column. The `afterNavLinks` block
-   below already takes the free space, so these stop claiming it too. */
 .nav__controls {
   gap: 2px;
   width: 100%;
@@ -382,7 +345,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   line-height: 20px;
 }
 
-/* Link out to the live site, rendered by `afterNavLinks`. */
 .em-nav-aside {
   width: 100%;
   margin-top: auto;
@@ -414,8 +376,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   height: 17px;
 }
 
-/* The sidebar collapse control was a bare chevron at half opacity with no
-   hit area of its own. */
 .template-default__nav-toggler {
   width: 28px;
   height: 28px;
@@ -446,25 +406,16 @@ html[data-theme="dark"] .emporium-icon--on-light {
   color: var(--theme-elevation-900);
 }
 
-/* Below 768px the header carries its own toggler. */
 @media (max-width: 768px) {
   .template-default__nav-toggler-wrapper {
     display: none;
   }
 }
 
-/* ------------------------------------------------------- views and gutters */
-
-/* The header sits inside the same wrapper as the view, so every page started
-   flush against its hairline. */
 .template-default__wrap > .app-header + * {
   margin-top: calc(var(--base) * 1.2);
 }
 
-/* ------------------------------------------------------- lists and tables */
-
-/* The search row reads as an input rather than as a grey slab, so the border
-   moves out to the bar and the inner field stops drawing its own. */
 .search-bar {
   --search-bg: var(--theme-input-bg);
   border: 1px solid var(--theme-elevation-150);
@@ -480,9 +431,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   box-shadow: 0 0 0 3px var(--em-accent-soft);
 }
 
-/* The list becomes one bordered panel. Payload's zebra striping is what stood
-   in for row edges; a hairline between rows is quieter and keeps the eye on
-   the column it is reading. */
 .table {
   background: var(--theme-elevation-0);
   border: 1px solid var(--theme-elevation-100);
@@ -522,8 +470,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   border-bottom: 1px solid var(--theme-elevation-100);
 }
 
-/* Titles are the primary action in their row, so they carry the underline on
-   hover rather than at rest. */
 .table td a {
   font-weight: 500;
   color: var(--theme-elevation-800);
@@ -536,9 +482,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   text-decoration: underline;
 }
 
-/* Every column offers both sort arrows at rest, which is four pieces of
-   furniture per heading. They stay out of the way until the column is either
-   hovered or the one being sorted on. */
 .sort-column__buttons {
   opacity: 0;
   transition: opacity 0.12s ease;
@@ -554,8 +497,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   color: var(--em-accent-text);
 }
 
-/* Draft and published are the one thing scanned down the status column, so
-   they read as badges rather than as another line of body copy. */
 .cell-_status > span {
   display: inline-flex;
   align-items: center;
@@ -595,9 +536,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   box-shadow: 0 10px 24px -18px rgba(13, 22, 66, 0.55);
 }
 
-/* ------------------------------------------------------------ auth screens */
-
-/* Login, create-first-user, forgot and reset password. */
 .template-minimal {
   background:
     radial-gradient(
@@ -626,7 +564,6 @@ html[data-theme="dark"] .template-minimal {
   box-shadow: 0 24px 60px -28px rgba(13, 22, 66, 0.45);
 }
 
-/* In the dark theme elevation-0 is the page itself, so the card lifts a step. */
 html[data-theme="dark"] .template-minimal__wrap {
   background: var(--theme-elevation-50);
   border-color: var(--theme-elevation-150);

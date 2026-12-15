@@ -1,11 +1,4 @@
-/**
- * Migrates the hard-coded content in this folder into Payload. Run with:
- *
- *   pnpm payload run src/seed/index.ts
- *
- * Matches on slug for posts, title for news and drives, and filename for
- * artwork, updating what is already there, so it is safe to run again.
- */
+// pnpm payload run src/seed/index.ts — upserts, so safe to re-run.
 import path from "path";
 import { fileURLToPath } from "url";
 

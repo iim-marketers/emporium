@@ -1,11 +1,3 @@
-/**
- * Kept only as input to `src/seed/index.ts` — the site reads posts from
- * Postgres now. Slugs match the original WordPress URLs, which is why the
- * seed matches on them.
- */
-
-/** Text carries the emphasis the posts were published with, as `**bold**` and
- *  `*italic*`. */
 export type BlogBlock =
   | { kind: "heading"; level: 2 | 3; text: string }
   | { kind: "text"; text: string }
@@ -13,7 +5,6 @@ export type BlogBlock =
 
 export type BlogPost = {
   slug: string;
-  /** Drop a file in `public/blog/` to give a post artwork. */
   image?: string;
   title: string;
   date: string;

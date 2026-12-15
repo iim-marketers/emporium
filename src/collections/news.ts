@@ -21,7 +21,6 @@ export const News: CollectionConfig = {
     update: isSignedIn,
   },
   versions: { drafts: true },
-  /** The accordion has no date to sort on, so the admin drags to reorder. */
   orderable: true,
   defaultSort: "_order",
   hooks: {

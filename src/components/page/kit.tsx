@@ -129,8 +129,7 @@ export function Photo({
   );
 }
 
-/** Label-over-value cells split by hairlines, like the fields on a ticket.
- *  `cell` must repeat the section's background, since the gap is the rule. */
+// `cell` must repeat the section's background, since the gap is the rule.
 export function FactStrip({
   items,
   onDark = false,

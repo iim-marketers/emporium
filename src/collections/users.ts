@@ -1,5 +1,3 @@
-/** Payload needs an auth collection to run the admin panel at all. This holds
- *  one row, seeded from ADMIN_EMAIL and ADMIN_PASSWORD by `onInit`. */
 import { APIError, type CollectionConfig } from "payload";
 
 export const Users: CollectionConfig = {
