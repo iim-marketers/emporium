@@ -1,6 +1,3 @@
-/** Kept only as input to `src/seed/index.ts` — the home page reads news from
- *  Postgres now, in the order listed here. */
-
 export type NewsItem = { title: string; date?: string; body: string[] };
 
 export const news: NewsItem[] = [

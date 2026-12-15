@@ -2,8 +2,6 @@ import Image, { type StaticImageData } from "next/image";
 
 import { cn } from "@/lib/utils";
 
-/** Put on the section that holds a FixedBackdrop: the clip keeps the fixed
- *  photo inside the section, which is what makes it read as a window. */
 export const fixedSection = "relative isolate [clip-path:inset(0)]";
 
 const veils = {
@@ -14,8 +12,7 @@ const veils = {
   soft: "bg-[linear-gradient(180deg,rgba(245,246,251,0.92)_0px,rgba(245,246,251,0.84)_200px,rgba(245,246,251,0.28)_360px,rgba(245,246,251,0.28)_calc(100%-90px),rgba(245,246,251,0.75)_100%)]",
 };
 
-/** A photo pinned to the viewport while its section scrolls over it. Uses a
- *  fixed layer rather than `background-attachment: fixed`, which iOS ignores. */
+// Not `background-attachment: fixed`, which iOS ignores.
 export function FixedBackdrop({
   src,
   tone = "dark",

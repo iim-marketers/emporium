@@ -226,8 +226,6 @@ export type TestimonialStory = {
   poster: string;
 };
 
-/** Files live at /testimonials/<slug>-<n>.mp4 with a matching .jpg poster;
- *  adding a city is one more entry here. */
 const testimonialCities = [
   { slug: "siliguri", city: "Siliguri", count: 5 },
   { slug: "guwahati", city: "Guwahati", count: 8 },

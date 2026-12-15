@@ -1,6 +1,3 @@
-/** Runs on every Payload boot. Rehashes only in production and only when
- *  ADMIN_PASSWORD changes, tracked by a digest so there is no stored password
- *  to compare against. */
 import { createHash } from "crypto";
 import type { Payload } from "payload";
 

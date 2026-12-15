@@ -3,7 +3,12 @@
 import { randomBytes } from "crypto";
 
 import config from "@payload-config";
+import { after } from "next/server";
 import { getPayload } from "payload";
+
+import { signedCvUrl } from "@/collections/cv-links";
+import { sendToCrm } from "@/lib/crm";
+import { site } from "@/lib/site";
 
 import {
   type FormVariant,
@@ -65,6 +70,15 @@ export async function submitForm(formData: FormData): Promise<SubmitResult> {
     status: "new" as const,
     source: text(formData, "source") || undefined,
   };
+  const crmLead = {
+    name: data.name,
+    email: data.email,
+    phone: data.phone,
+    message: data.message,
+    location: data.location,
+    reference,
+    page: data.source,
+  };
 
   try {
     if (variant === "enquire") {
@@ -73,11 +87,13 @@ export async function submitForm(formData: FormData): Promise<SubmitResult> {
         data,
         overrideAccess: true,
       });
+      after(() => sendToCrm("enquire", crmLead));
       return { ok: true, reference };
     }
 
     const extension = cv!.name.toLowerCase().match(/\.[a-z0-9]+$/)![0];
     const filename = `${reference}-${slug(values.name) || "cv"}${extension}`;
+    const subject = text(formData, "subject") || undefined;
     const upload = await payload.create({
       collection: "cvs",
       data: {},
@@ -96,7 +112,7 @@ export async function submitForm(formData: FormData): Promise<SubmitResult> {
         data: {
           ...data,
           cv: upload.id,
-          subject: text(formData, "subject") || undefined,
+          subject,
         },
         overrideAccess: true,
       });
@@ -108,6 +124,14 @@ export async function submitForm(formData: FormData): Promise<SubmitResult> {
       });
       throw error;
     }
+    const cvPath = signedCvUrl(upload);
+    after(() =>
+      sendToCrm("apply", {
+        ...crmLead,
+        applied_for: subject,
+        resume: cvPath ? new URL(cvPath, site.url).toString() : undefined,
+      }),
+    );
     return { ok: true, reference };
   } catch (error) {
     payload.logger.error({ err: error, variant }, "Form submission failed");

@@ -5,7 +5,6 @@ import { ImageResponse } from "next/og";
 
 import { site } from "@/lib/site";
 
-// Request-independent, so the art is read once at module scope.
 const lockup = await readFile(
   join(process.cwd(), "public/images/logo-lockup-inverse.png"),
   "base64",

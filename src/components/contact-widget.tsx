@@ -11,7 +11,6 @@ type Channel = {
   label: string;
   hint: string;
   href: string;
-  /** WhatsApp opens a new tab; a tel: link must not. */
   external?: boolean;
   tint: string;
   icon: React.ReactNode;

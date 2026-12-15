@@ -1,5 +1,3 @@
-/** Input to `src/seed/index.ts` only; the site reads drives from Postgres. */
-
 export type JobSeed = {
   title: string;
   location: string;

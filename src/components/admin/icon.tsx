@@ -4,10 +4,6 @@ import { site } from "@/lib/site";
 
 const LOCKUP = { w: 660, h: 270 };
 
-/** Replaces the Payload mark in the admin header. Both lockups ship and CSS
- *  picks one, so the wordmark stays legible whichever theme the panel is set
- *  to. It also gives the header's home link an accessible name, which the
- *  decorative tail fin it replaced did not. */
 export function EmporiumIcon() {
   return (
     <>

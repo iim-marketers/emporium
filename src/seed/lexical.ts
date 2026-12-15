@@ -1,5 +1,3 @@
-/** The archived articles carry `**bold**` and `*italic*` inline. Here they
- *  become real Lexical formatting once, at migration time. */
 import type { BlogBlock } from "./legacy-blog";
 
 /** Lexical's inline format bitmask. Only these two appear in the copy. */

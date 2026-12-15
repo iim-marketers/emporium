@@ -375,18 +375,12 @@ export function SiteHeader() {
             )}
           </nav>
 
-          <div
-            className={cn(
-              "flex flex-none items-center gap-3.5 max-mini:gap-0.5",
-              revealOnScroll,
-              overlay && hiddenUntilScroll,
-            )}
-          >
+          <div className="flex flex-none items-center gap-3.5 max-mini:gap-0.5">
             <a
               href={site.studentLogin}
               target="_blank"
               rel="noreferrer"
-              className="text-[14px] font-semibold text-slate transition-colors duration-200 group-data-[overlay=true]/header:text-white/85 hover:text-royal group-data-[overlay=true]/header:hover:text-white max-wide:hidden"
+              className="relative text-[14px] font-semibold text-slate transition-colors duration-200 group-data-[overlay=true]/header:text-white/85 after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-0 after:bg-crimson after:transition-[width] after:duration-[250ms] hover:text-royal hover:after:w-full group-data-[overlay=true]/header:hover:text-white max-wide:hidden"
             >
               Student Login
             </a>
@@ -395,7 +389,11 @@ export function SiteHeader() {
               href="/enquire"
               to="enquire"
               onClick={close}
-              className={btn({ size: "sm" })}
+              className={cn(
+                btn({ size: "sm" }),
+                revealOnScroll,
+                overlay && hiddenUntilScroll,
+              )}
             >
               Enquire
             </ScrollLink>
@@ -403,7 +401,11 @@ export function SiteHeader() {
             <button
               ref={toggleRef}
               type="button"
-              className="hidden min-h-11 min-w-11 flex-none cursor-pointer flex-col items-end justify-center gap-1.25 border-0 bg-none p-2 max-laptop:flex max-mini:px-1 max-mini:py-2"
+              className={cn(
+                "hidden min-h-11 min-w-11 flex-none cursor-pointer flex-col items-end justify-center gap-1.25 border-0 bg-none p-2 max-laptop:flex max-mini:px-1 max-mini:py-2",
+                revealOnScroll,
+                overlay && hiddenUntilScroll,
+              )}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-nav"
