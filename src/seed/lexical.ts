@@ -1,6 +1,5 @@
 import type { BlogBlock } from "./legacy-blog";
 
-/** Lexical's inline format bitmask. Only these two appear in the copy. */
 const BOLD = 1;
 const ITALIC = 2;
 

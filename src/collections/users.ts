@@ -27,7 +27,6 @@ export const Users: CollectionConfig = {
       type: "text",
       hidden: true,
       admin: { readOnly: true },
-      /** Lets the boot check spot a rotated password without rehashing. */
     },
   ],
 };

@@ -1,4 +1,3 @@
-// pnpm payload run src/seed/index.ts — upserts, so safe to re-run.
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -93,7 +92,6 @@ for (const post of blogPosts) {
 let newsCreated = 0;
 let newsUpdated = 0;
 
-/** Written in file order so the accordion keeps the order it has today. */
 for (const item of news) {
   const data = {
     _status: "published" as const,

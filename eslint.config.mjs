@@ -14,8 +14,6 @@ const eslintConfig = defineConfig([
     "src/payload-types.ts",
     "src/app/(payload)/admin/importMap.js",
   ]),
-  // Vendored shadcn/ui primitives — kept as generated so `shadcn add` can update
-  // them cleanly. Their effect patterns are upstream's, not ours.
   {
     files: ["src/components/ui/**", "src/hooks/**"],
     rules: { "react-hooks/set-state-in-effect": "off" },

@@ -51,15 +51,11 @@
   --em-status-closed-bg: color-mix(in srgb, #c0392b 12%, transparent);
   --em-status-closed-fg: #a1301f;
 
-  /* Collection icons for the sidebar, keyed to the `nav-<slug>` ids Payload
-     puts on each link. Drawn as masks so they inherit the link colour. */
   --em-icon-posts: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v5h5%22%2F%3E%3Cpath%20d%3D%22M9%2013h6%22%2F%3E%3Cpath%20d%3D%22M9%2017h4%22%2F%3E%3C%2Fsvg%3E");
   --em-icon-news: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2022h16a2%202%200%200%200%202-2V4a2%202%200%200%200-2-2H8a2%202%200%200%200-2%202v16a2%202%200%200%201-2%202Zm0%200a2%202%200%200%201-2-2v-9c0-1.1.9-2%202-2h2%22%2F%3E%3Cpath%20d%3D%22M18%2014h-8%22%2F%3E%3Cpath%20d%3D%22M15%2018h-5%22%2F%3E%3Cpath%20d%3D%22M10%206h8v4h-8Z%22%2F%3E%3C%2Fsvg%3E");
   --em-icon-jobs: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2220%22%20height%3D%2214%22%20x%3D%222%22%20y%3D%227%22%20rx%3D%222%22%20ry%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%2021V5a2%202%200%200%200-2-2h-4a2%202%200%200%200-2%202v16%22%2F%3E%3C%2Fsvg%3E");
   --em-icon-media: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2218%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%221.6%22%2F%3E%3Cpath%20d%3D%22m21%2015-3.1-3.1a2%202%200%200%200-2.8%200L6%2021%22%2F%3E%3C%2Fsvg%3E");
   --em-icon-dashboard: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%227%22%20height%3D%229%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%221%22%2F%3E%3Crect%20width%3D%227%22%20height%3D%225%22%20x%3D%2214%22%20y%3D%223%22%20rx%3D%221%22%2F%3E%3Crect%20width%3D%227%22%20height%3D%229%22%20x%3D%2214%22%20y%3D%2212%22%20rx%3D%221%22%2F%3E%3Crect%20width%3D%227%22%20height%3D%225%22%20x%3D%223%22%20y%3D%2216%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E");
-  /* Fallback glyph, so a collection added later gets an icon rather than the
-     solid block a mask-less pseudo element would paint. */
   --em-icon-collection: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2218%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18%22%2F%3E%3Cpath%20d%3D%22M9%209v12%22%2F%3E%3C%2Fsvg%3E");
   --em-icon-users: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22%2F%3E%3C%2Fsvg%3E");
 }
@@ -113,10 +109,7 @@ html[data-theme="dark"] .btn--style-primary {
   gap: 12px;
 }
 
-/* The full lockup is far wider than the square Payload icon it replaces, so
-   the home slot sizes to its content instead of the fixed 18px box. 34px
-   inside the 56px header keeps the wordmark legible without the header
-   growing, which would desync the sticky document controls. */
+/* Growing the 56px header would desync the sticky document controls. */
 .step-nav__home,
 .step-nav .step-nav__home {
   width: auto;
@@ -242,8 +235,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   color: var(--theme-elevation-900);
 }
 
-/* Payload marks the current entry by rendering the indicator element inside
-   the link, so it is also the hook for the selected pill. */
 .nav__link:has(.nav__link-indicator) {
   background: var(--em-accent-soft);
   color: var(--em-accent-text);
@@ -336,9 +327,6 @@ html[data-theme="dark"] .emporium-icon--on-light {
   text-decoration: none;
 }
 
-/* Payload ships log out as a bare icon. Its `title` already holds the
-   translated label, so printing that keeps the row readable without a
-   replacement component to keep in sync. */
 .nav__log-out::after {
   content: attr(title);
   font-size: 0.95rem;
@@ -662,7 +650,6 @@ html[data-theme="dark"] .emporium-logo__caption {
   height: 16px;
 }
 
-/* Undo Payload's greyed-out disabled look so locked submissions stay readable. */
 :is(.collection-edit--enquiries, .collection-edit--applications) :is(
     .field-type input:disabled,
     .read-only .textarea-outer

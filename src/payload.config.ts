@@ -84,8 +84,6 @@ export default buildConfig({
   plugins: [
     vercelBlobStorage({
       collections: {
-        /** The store is public, so serving from the CDN directly drops a
-         *  serverless hop without changing who can see the files. */
         media: { disablePayloadAccessControl: true },
         // CVs are personal data: served through Payload so only admins can read them.
         cvs: { prefix: "cvs" },

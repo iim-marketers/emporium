@@ -229,8 +229,7 @@ function DriveTab({
       id={`city-${place.key}`}
       aria-controls={`drives-${place.key}`}
       aria-selected={selected}
-      // One authoritative label: the visible text is split across spans that
-      // come and go with the breakpoint.
+      // The visible text is split across breakpoint-specific spans.
       aria-label={`${place.location} — ${status.label}${
         place.drives.length > 1 ? `, ${place.drives.length} drives` : ""
       }`}
