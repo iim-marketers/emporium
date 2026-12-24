@@ -1,13 +1,7 @@
 import { cn } from "@/lib/utils";
 
-/**
- * `MarqueeRow` renders a second, aria-hidden copy of its items because the
- * keyframe translates the track by -50%, which only lines up seamlessly with
- * exactly two copies.
- *
- * The pause classes spell out `[animation-play-state:paused]`: Tailwind has no
- * `paused` utility, so a bare `group-hover:paused` silently does nothing.
- */
+/** The -50% keyframe only loops seamlessly with exactly two copies of the items.
+ *  Tailwind has no `paused` utility, so `group-hover:paused` would silently do nothing. */
 export function Marquee({
   label,
   className,

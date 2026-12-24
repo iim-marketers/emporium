@@ -1,7 +1,6 @@
 import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 
-// Old WordPress URLs on emporiumsolutions.com, kept so their search ranking carries over.
 const legacyRedirects: [string, string][] = [
   ["/contact-us", "/contact"],
   ["/about-emporiumsolutions", "/about"],
@@ -28,6 +27,8 @@ const legacyRedirects: [string, string][] = [
 ];
 
 const nextConfig: NextConfig = {
+  // unzipper (via exceljs) optionally requires @aws-sdk/client-s3, which webpack can't resolve.
+  serverExternalPackages: ["exceljs"],
   experimental: {
     globalNotFound: true,
     // Hostinger's build box caps processes/RAM; one worker per visible core stalls the build.

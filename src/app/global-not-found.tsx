@@ -13,8 +13,6 @@ export const metadata: Metadata = {
   description: "This route is not on the Emporium departure board.",
 };
 
-/** Unmatched URLs never pick a route group, so they cannot use the root layout
- *  in `(frontend)` and have to carry the document themselves. */
 export default function GlobalNotFound() {
   return (
     <html lang="en-IN" className={`${fontVariables} antialiased`}>

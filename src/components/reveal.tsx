@@ -43,11 +43,8 @@ export function Reveal({
           }
         });
       },
-      // A block taller than the viewport can never reach a fractional threshold
-      // — its visible share is capped — so trigger on its top edge instead.
-      // The bottom margin grows the root rather than shrinking it: a card that
-      // straddles the fold has to reveal, or the first screen shows a blank
-      // strip under the last visible block.
+      // No fractional threshold: blocks taller than the viewport would never reach it.
+      // The margin grows the root so cards straddling the fold still reveal.
       { rootMargin: "0px 0px 8% 0px" },
     );
 

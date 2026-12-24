@@ -121,10 +121,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Breakpoints are named for the boundaries this design already used, and sit
-   one pixel above them so the `max-*` variants (`width < n`) reproduce the
-   original `max-width` queries exactly. Tailwind's own sm/md/lg are untouched,
-   so the shadcn components in ui/ keep working. */
+/* One pixel above the original max-width queries, so `max-*` (`width < n`) matches them exactly. */
 @theme {
   --breakpoint-mini: 401px;
   --breakpoint-narrow: 481px;
@@ -239,9 +236,7 @@
 }
 
 @layer base {
-  /* Bands often end on a fractional pixel; on scaled phone screens that
-     leaves a hairline of the page colour between two dark bands. Overlapping
-     each band by a pixel hides it. */
+  /* Hides the hairline fractional-pixel band edges leave on scaled phone screens. */
   #top > * + * {
     margin-top: -1px;
   }
